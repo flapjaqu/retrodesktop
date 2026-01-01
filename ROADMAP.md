@@ -1,80 +1,102 @@
-# RetroDesktop Development Roadmap
+# KRAD ELITE: RetroDesktop Futurist Roadmap
 
-## 🎯 Project Vision
-Create a lightweight, customizable retro-style desktop environment with a focus on performance and nostalgia.
+**Vision**  
+An interactive, synthwave-inspired desktop with tactile motion, neon geometry, and playful utility. Every surface responds, every action animates, and every module is pluggable.
 
-## 📅 Version 1.0.0 (MVP) ✅
-- [x] **Core Window Management**
-  - [x] Basic window creation and manipulation
-  - [x] Window stacking and focus management
-  - [x] Window decorations and controls
-  - [x] Basic window resizing and moving
+---
+## Current State (baseline)
+- Window manager core, panel, tray, workspaces (8), plugins, compositing, multi-monitor
+- Basic launcher, dialogs, switcher, tiling, effects, theming, Win3.1 mode
+- What you see now: gray scalar desk, orange status marker, WS 1/8 in panel
 
-- [x] **Desktop Environment**
-  - [x] Desktop background and theming
-  - [x] Basic panel/launcher
-  - [x] System tray integration
-  - [x] Virtual workspaces
+---
+## Immediate UX Upgrades (ship within 2 sprints)
+1) **Interactive chrome**
+   - Hover glows + press ripples on titlebars/buttons
+   - Window drag magnetism to grid/snap zones with spring easing
+2) **Panel & widgets**
+   - Replace orange box with status tile showing CPU/temp/clock; hover reveals quick toggles
+   - Add “Now” launcher button (Super+Space) with type-to-run and favorites row
+3) **Ambient feel**
+   - Dynamic neon gradient wallpaper that shifts with time/workspace
+   - Subtle parallax dots in the background; toggle in tray
+4) **Input & cues**
+   - Corner hot-zones (top-left: launcher, top-right: switcher, bottom-left: desktop toggle, bottom-right: quick settings)
+   - Elastic window resize cursors; edge snap previews
+5) **Sound & haptics-lite**
+   - Optional click/chord cues for open/close/focus; minimal, toggleable
 
-- [x] **Input Handling**
-  - [x] Keyboard input
-  - [x] Mouse input and cursor themes
-  - [x] Basic keyboard shortcuts
+---
+## Krad Elite Milestones
 
-- [x] **Application Support**
-  - [x] Basic application launcher
-  - [x] Window menu and controls
-  - [x] Basic system dialogs (message boxes, input dialogs)
+### 3.0.0 “Pulse”
+- **Reactive surfaces**: GPU-friendly shaders for panel/menu blur, light sweeps on focus
+- **Command Palette** (Super+P): actions, settings, themes, scripts
+- **Live tiles**: panel tiles for weather, system stats, music; plugin API hooks
+- **Session recall**: persist/restore layouts per workspace
 
-## 🚀 Future Versions
+### 3.1.0 “Flux”
+- **Touch/pen mode**: larger hit targets, gesture nav (3-finger swipe for workspaces)
+- **Window choreography**: stack/tilt/workspace transitions with depth + motion blur
+- **Quick actions shelf**: drag any window to shelf; recall with a chord
+- **Per-monitor scenes**: unique theme+wallpaper+panel layout per display
 
-### 1.1.0 - Enhanced Features ✅
-- [x] Window stacking and focus management
-- [x] Window animations and effects (fluent animations)
-- [x] Customizable hotkeys
-- [x] Basic compositing support
-- [x] Improved theming system (8 Win3.1 color schemes)
+### 3.2.0 “Neon Forge”
+- **Theme foundry**: JSON+shader packs; live preview; community packs loader
+- **Macro lanes**: record UI macros, bind to hotkeys/gestures; export as plugins
+- **App surfaces**: mini-widgets for common apps (term, player, notes) embedded in panel/overlay
+- **Security & trust**: signed plugins, sandboxing options, permission prompts
 
-### 1.2.0 - Productivity ✅
-- [x] Window tiling and snapping (corner/edge snapping)
-- [x] Workspace management (MATE compatible)
-- [x] Application switcher (grouped by app class)
-- [x] Notification system
-- [x] Desktop icons with drag-and-drop
-- [x] Context menus
+### 3.3.0 “Omni”
+- **AI-assisted layout**: suggest tiling/grids based on active apps
+- **Context modes**: Work/Play/Stream presets that re-theme, rebind hotkeys, load plugin sets
+- **Cross-device**: optional remote control (phone as touchpad/launcher), encrypted
+- **Perf guardian**: live FPS/latency monitor, auto-throttle effects under load
 
-### 2.0.0 - Advanced Features ✅
-- [x] Plugin system (dynamic .so loading)
-- [x] Advanced compositing
-- [x] Multi-monitor support (XRandR)
-- [ ] Touch screen support
+---
+## Execution Tracks & Owners (suggested)
+- **UX/Visual**: interactive chrome, gradients, parallax, sound cues
+- **Core WM**: gestures, snap previews, session recall, perf guardian
+- **Plugins/Platform**: live tiles, macro lanes, app surfaces, signing
+- **DX/Tools**: theme foundry, command palette, telemetry opt-in (privacy-first)
 
-### 2.1.0 - Win3.1 Special Edition ✅
-- [x] Authentic Windows 3.1 color palette
-- [x] 3D bevel effects on all controls
-- [x] Gradient title bars
-- [x] 3-mode window sizing (original/custom/maximized)
-- [x] INI-style configuration file
-- [x] 8 classic color schemes (Hot Dog Stand, Bordeaux, etc.)
+---
+## Next 2 Sprints (actionable)
+- Replace orange box with system status tile + hover menu.
+- Add launcher hotkey (Super+Space) and command palette stub (Super+P).
+- Implement hover/press states on titlebars and panel buttons.
+- Add parallax background layer with low-GPU mode toggle.
+- Snap preview overlays + spring easing on drag/resize.
+- Wire “Now” launcher favorites + recent list (in-memory).
 
-## 🔧 Development Setup
-1. Build the Win3.1 WM: `./build_win31.sh`
-2. Run demo in Xephyr: `./demo_win31.sh`
-3. Or run directly: `Xephyr :1 -screen 1280x800 & DISPLAY=:1 ./win31_wm`
+---
+## Tech Notes
+- Keep Xephyr test path: `Xephyr :1 -screen 1280x800 & DISPLAY=:1 ./win31_wm`
+- Add shaders/effects behind feature flags; degrade gracefully without GPU.
+- Plugin API: expose tiles, macros, command palette providers; require manifest + optional signature.
 
-## 🎹 Keyboard Shortcuts
-| Shortcut | Action |
-|----------|--------|
-| Alt+Tab | Window cycler |
-| F1-F8 | Switch workspace |
-| Ctrl+Alt+Arrow | Switch workspace |
-| Super+Arrow | Snap window |
-| Ctrl+T | Cycle theme |
-| Ctrl+D | Show desktop |
-| Ctrl+Return | Launch terminal |
+---
+## Keyboard & Gestures (planned)
+| Shortcut / Gesture | Action |
+|--------------------|--------|
+| Super+Space        | “Now” launcher |
+| Super+P            | Command palette |
+| Alt+Tab            | Window cycler |
+| F1–F8 / Ctrl+Alt+Arrow | Workspace switch |
+| Super+Arrow        | Snap window |
+| Ctrl+T             | Cycle theme |
+| Ctrl+D             | Show desktop |
+| Top-left hot zone  | Open launcher |
+| Top-right hot zone | Switcher |
+| Bottom-left hot zone | Toggle desktop |
+| Bottom-right hot zone | Quick settings |
 
-## 🤝 Contributing
-Contributions are welcome! Please refer to the CONTRIBUTING.md for guidelines.
+---
+## Contribution Guidelines
+- Small, focused PRs; include a demo GIF for UI changes.
+- Add a feature flag for any new visual effect or gesture.
+- Provide fallbacks when GPU/compositor is unavailable.
+- Security: plugins must declare permissions; prefer sandboxing.
 
-## 📝 License
+## License
 [Specify your license here]

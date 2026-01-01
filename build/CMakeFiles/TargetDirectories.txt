@@ -1,0 +1,13 @@
+/home/u1/CascadeProjects/retrodesktop/build/CMakeFiles/edit_cache.dir
+/home/u1/CascadeProjects/retrodesktop/build/CMakeFiles/rebuild_cache.dir
+/home/u1/CascadeProjects/retrodesktop/build/CMakeFiles/list_install_components.dir
+/home/u1/CascadeProjects/retrodesktop/build/CMakeFiles/install.dir
+/home/u1/CascadeProjects/retrodesktop/build/CMakeFiles/install/local.dir
+/home/u1/CascadeProjects/retrodesktop/build/CMakeFiles/install/strip.dir
+/home/u1/CascadeProjects/retrodesktop/build/src/CMakeFiles/retrowave_wm.dir
+/home/u1/CascadeProjects/retrodesktop/build/src/CMakeFiles/edit_cache.dir
+/home/u1/CascadeProjects/retrodesktop/build/src/CMakeFiles/rebuild_cache.dir
+/home/u1/CascadeProjects/retrodesktop/build/src/CMakeFiles/list_install_components.dir
+/home/u1/CascadeProjects/retrodesktop/build/src/CMakeFiles/install.dir
+/home/u1/CascadeProjects/retrodesktop/build/src/CMakeFiles/install/local.dir
+/home/u1/CascadeProjects/retrodesktop/build/src/CMakeFiles/install/strip.dir

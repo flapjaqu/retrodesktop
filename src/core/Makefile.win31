@@ -1,0 +1,65 @@
+# Makefile for Win3.1 Style Window Manager
+CC = gcc
+CFLAGS = -Wall -Wextra -O2 -g -I../../include
+LDFLAGS = -lX11 -lXrandr -lm
+
+# Source files
+SRCS = win31_wm.c \
+       win31_theme.c \
+       win31_decorations.c \
+       fluent_animations.c \
+       snap.c \
+       mate_workspace.c \
+       window_cycler.c
+
+# Object files
+OBJS = $(SRCS:.c=.o)
+
+# Target executable
+TARGET = win31_wm
+
+.PHONY: all clean install
+
+all: $(TARGET)
+
+$(TARGET): $(OBJS)
+	$(CC) $(OBJS) -o $(TARGET) $(LDFLAGS)
+	@echo "Build complete: $(TARGET)"
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJS) $(TARGET)
+
+install: $(TARGET)
+	install -m 755 $(TARGET) /usr/local/bin/
+
+# Dependencies
+win31_wm.o: win31_wm.c ../../include/retrowave/win31_theme.h \
+            ../../include/retrowave/win31_decorations.h \
+            ../../include/retrowave/fluent_animations.h \
+            ../../include/retrowave/snap.h \
+            ../../include/retrowave/mate_workspace.h \
+            ../../include/retrowave/window_cycler.h
+
+win31_theme.o: win31_theme.c ../../include/retrowave/win31_theme.h \
+               ../../include/retrowave/theme.h
+
+win31_decorations.o: win31_decorations.c ../../include/retrowave/win31_decorations.h \
+                     ../../include/retrowave/win31_theme.h \
+                     ../../include/retrowave/fluent_animations.h \
+                     ../../include/retrowave/snap.h
+
+fluent_animations.o: fluent_animations.c ../../include/retrowave/fluent_animations.h \
+                     ../../include/retrowave/win31_theme.h
+
+snap.o: snap.c ../../include/retrowave/snap.h \
+        ../../include/retrowave/win31_theme.h
+
+mate_workspace.o: mate_workspace.c ../../include/retrowave/mate_workspace.h \
+                  ../../include/retrowave/fluent_animations.h
+
+window_cycler.o: window_cycler.c ../../include/retrowave/window_cycler.h \
+                 ../../include/retrowave/win31_theme.h \
+                 ../../include/retrowave/fluent_animations.h

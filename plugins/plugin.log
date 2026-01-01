@@ -1,0 +1,15 @@
+[2025-12-21 21:01:33] [system] Plugin manager initialized
+[2025-12-21 21:01:33] [system] Plugin system initialized
+[2025-12-21 21:01:39] [system] Plugin manager initialized
+[2025-12-21 21:01:39] [system] Plugin system initialized
+[2025-12-27 13:19:06] [system] Plugin manager initialized
+[2025-12-27 13:19:06] [system] Discovered plugin: example_plugin.so
+[2025-12-27 13:19:06] [system] Loaded plugins (0):
+[2025-12-27 13:24:49] [system] Plugin manager initialized
+[2025-12-27 13:24:49] [system] Discovered plugin: example_plugin.so
+[2025-12-27 13:24:49] [system] Loaded plugins (0):
+[2025-12-27 13:24:49] [plugin] Example plugin initialized successfully
+[2025-12-27 13:24:49] [system] Loaded plugin Example Plugin v1.0.0 by RetroDesktop Team
+[2025-12-27 13:24:49] [plugin] Window created: 12345
+[2025-12-27 13:24:49] [plugin] Example plugin cleaning up
+[2025-12-27 13:24:49] [system] Unloaded plugin example_plugin.so

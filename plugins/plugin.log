@@ -17,3 +17,7 @@
 [2026-01-01 04:13:55] [system] Discovered plugin: sample_plugin.so
 [2026-01-01 04:13:55] [system] Discovered plugin: example_plugin.so
 [2026-01-01 04:13:55] [system] Plugin system initialized
+[2026-01-01 04:16:06] [system] Plugin manager initialized
+[2026-01-01 04:16:06] [system] Discovered plugin: sample_plugin.so
+[2026-01-01 04:16:06] [system] Discovered plugin: example_plugin.so
+[2026-01-01 04:16:06] [system] Plugin system initialized
